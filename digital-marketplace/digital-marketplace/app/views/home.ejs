@@ -1,0 +1,22 @@
+<% var title = 'Browse' %>
+<%- include('partials/header', { title, currentUser }) %>
+
+<h1>Browse listings</h1>
+<p class="subtitle">Digital goods, delivered instantly after checkout.</p>
+
+<% if (listings.length === 0) { %>
+  <div class="empty-state">Nothing listed yet — be the first to <a href="/listings/new">sell something</a>.</div>
+<% } else { %>
+  <div class="listing-grid">
+    <% listings.forEach(l => { %>
+      <a class="listing-card" href="/listings/<%= l.id %>" style="text-decoration:none;">
+        <h3><%= l.title %></h3>
+        <div class="desc"><%= l.description %></div>
+        <div class="price">$<%= (l.price_cents/100).toFixed(2) %></div>
+        <div class="seller">by <%= l.seller_name %></div>
+      </a>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>

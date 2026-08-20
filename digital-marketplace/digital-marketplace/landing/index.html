@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketplace — Sell digital goods, get paid instantly</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <span class="brand">Marketplace</span>
+    <nav>
+      <a href="#how-it-works">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a class="cta-small" href="../app/">Open the app</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Sell digital goods.<br>Get paid by card. <span class="accent">Instantly.</span></h1>
+    <p class="hero-sub">Upload what you're selling, set a price, and buyers check out with a card in seconds. Delivery happens automatically the moment payment clears — no back and forth, no manual sending.</p>
+    <div class="hero-ctas">
+      <a class="btn" href="../app/register">Start selling</a>
+      <a class="btn secondary" href="../app/">Browse listings</a>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="how-it-works">
+  <h2>How it works</h2>
+  <div class="feature-grid">
+    <div class="feature">
+      <div class="num">01</div>
+      <h3>List it</h3>
+      <p>Create an account, write a title and description, set your price, and paste in exactly what the buyer should receive.</p>
+    </div>
+    <div class="feature">
+      <div class="num">02</div>
+      <h3>Buyer pays by card</h3>
+      <p>Checkout runs on Stripe — every major card is accepted, and you never have to handle a card number yourself.</p>
+    </div>
+    <div class="feature">
+      <div class="num">03</div>
+      <h3>Delivered instantly</h3>
+      <p>The moment payment is confirmed, the buyer sees their delivery content immediately, and it's saved to their dashboard for later too.</p>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <h2>Built to actually stay running</h2>
+  <ul>
+    <li>Real accounts and a real database — not a spreadsheet or a Discord bot.</li>
+    <li>Payments handled by Stripe, a payment processor built for marketplaces.</li>
+    <li>A Terms of Service that keeps listings to things sellers actually have the right to sell — the single biggest reason marketplaces like this get shut down is skipped here from day one.</li>
+  </ul>
+</section>
+
+<section class="faq" id="faq">
+  <h2>FAQ</h2>
+  <div class="faq-item">
+    <h3>What can I sell?</h3>
+    <p>Anything digital that you own or have the right to resell — software, scripts, templates, art, e-books, licenses, and similar. See the full <a href="../app/terms">Terms of Service</a>.</p>
+  </div>
+  <div class="faq-item">
+    <h3>How fast do I get paid?</h3>
+    <p>Stripe settles funds to your connected bank account on its standard payout schedule (typically a couple of business days).</p>
+  </div>
+  <div class="faq-item">
+    <h3>Is there a listing fee?</h3>
+    <p>That's up to you to configure — the platform itself doesn't take a cut by default.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <span>&copy; <span id="year"></span> Marketplace</span>
+  <a href="../app/terms">Terms of Service</a>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

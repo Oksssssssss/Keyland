@@ -1,0 +1,27 @@
+<% var title = 'Sell something' %>
+<%- include('partials/header', { title, currentUser }) %>
+
+<h1>List something for sale</h1>
+<p class="subtitle">Buyers pay by card and get the delivery content instantly once payment clears.</p>
+
+<% if (error) { %><div class="error"><%= error %></div><% } %>
+
+<form action="/listings" method="POST">
+  <label>Title</label>
+  <input type="text" name="title" required maxlength="120">
+
+  <label>Description (shown to buyers before they pay)</label>
+  <textarea name="description" required maxlength="2000"></textarea>
+
+  <label>Price (USD)</label>
+  <input type="number" name="price" step="0.01" min="0.50" required placeholder="1.00">
+
+  <label>Delivery content — exactly what the buyer receives after paying (a key, a link, a code, instructions, etc.)</label>
+  <textarea name="delivery_content" required maxlength="5000"></textarea>
+
+  <button type="submit">Publish listing</button>
+</form>
+
+<p class="tabs-note">By listing, you confirm this item follows the <a href="/terms">Terms of Service</a>.</p>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,44 @@
+<% var title = 'Dashboard' %>
+<%- include('partials/header', { title, currentUser }) %>
+
+<h1>Your dashboard</h1>
+
+<h2>Your listings</h2>
+<% if (myListings.length === 0) { %>
+  <div class="empty-state">You haven't listed anything yet. <a href="/listings/new">List something</a>.</div>
+<% } else { %>
+  <% myListings.forEach(l => { %>
+    <div class="card">
+      <strong><%= l.title %></strong> — <span class="price">$<%= (l.price_cents/100).toFixed(2) %></span>
+      <form action="/listings/<%= l.id %>/delete" method="POST" style="display:inline; margin-left:12px;">
+        <button type="submit" class="secondary" style="padding:4px 10px; font-size:.8rem;">Remove</button>
+      </form>
+    </div>
+  <% }) %>
+<% } %>
+
+<h2>Your purchases</h2>
+<% if (myPurchases.length === 0) { %>
+  <div class="empty-state">Nothing purchased yet.</div>
+<% } else { %>
+  <% myPurchases.forEach(p => { %>
+    <div class="card">
+      <strong><%= p.title %></strong>
+      <div class="delivery-content"><%= p.delivery_content %></div>
+    </div>
+  <% }) %>
+<% } %>
+
+<h2>Your sales</h2>
+<% if (mySales.length === 0) { %>
+  <div class="empty-state">No sales yet.</div>
+<% } else { %>
+  <% mySales.forEach(s => { %>
+    <div class="card">
+      <strong><%= s.title %></strong> bought by <%= s.buyer_name %> —
+      <span class="price">$<%= (s.amount_cents/100).toFixed(2) %></span>
+    </div>
+  <% }) %>
+<% } %>
+
+<%- include('partials/footer') %>

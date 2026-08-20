@@ -1,0 +1,19 @@
+<% var title = 'Order confirmed' %>
+<%- include('partials/header', { title, currentUser }) %>
+
+<% if (order.status === 'paid') { %>
+  <div class="success-box">
+    <h1 style="margin-top:0;">Payment confirmed 🎉</h1>
+    <p>You bought <strong><%= listing.title %></strong> for $<%= (order.amount_cents/100).toFixed(2) %>.</p>
+    <p>Here's your delivery content:</p>
+    <div class="delivery-content"><%= listing.delivery_content %></div>
+  </div>
+  <p class="tabs-note">This is also saved on your <a href="/dashboard">dashboard</a> anytime you need it again.</p>
+<% } else { %>
+  <div class="card">
+    <h1 style="margin-top:0;">Payment processing…</h1>
+    <p>We're still confirming this payment with Stripe. Refresh this page in a few seconds, or check your <a href="/dashboard">dashboard</a> shortly.</p>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>

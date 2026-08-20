@@ -1,0 +1,24 @@
+<% var title = 'Sign up' %>
+<%- include('partials/header', { title, currentUser }) %>
+
+<h1>Create your account</h1>
+<p class="subtitle">Buy and sell digital goods with instant delivery.</p>
+
+<% if (error) { %><div class="error"><%= error %></div><% } %>
+
+<form action="/register" method="POST">
+  <label>Display name</label>
+  <input type="text" name="display_name" required maxlength="60">
+
+  <label>Email</label>
+  <input type="email" name="email" required>
+
+  <label>Password (min. 8 characters)</label>
+  <input type="password" name="password" required minlength="8">
+
+  <button type="submit">Create account</button>
+</form>
+
+<p class="tabs-note">Already have an account? <a href="/login">Log in</a></p>
+
+<%- include('partials/footer') %>

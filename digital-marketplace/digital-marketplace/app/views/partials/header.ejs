@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title + ' — Marketplace' : 'Marketplace' %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand">Marketplace</a>
+    <nav>
+      <a href="/">Browse</a>
+      <% if (currentUser) { %>
+        <a href="/listings/new">Sell something</a>
+        <a href="/dashboard">Dashboard</a>
+        <form action="/logout" method="POST" class="inline-form">
+          <button type="submit" class="link-btn">Log out</button>
+        </form>
+        <span class="who">Hi, <%= currentUser.display_name %></span>
+      <% } else { %>
+        <a href="/login">Log in</a>
+        <a href="/register" class="cta-link">Sign up</a>
+      <% } %>
+    </nav>
+  </header>
+  <main class="container">

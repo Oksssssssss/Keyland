@@ -1,0 +1,28 @@
+<% var title = listing.title %>
+<%- include('partials/header', { title, currentUser }) %>
+
+<h1><%= listing.title %></h1>
+<p class="seller">Sold by <%= listing.seller_name %></p>
+
+<div class="card">
+  <p><%= listing.description %></p>
+  <p class="price">$<%= (listing.price_cents/100).toFixed(2) %></p>
+</div>
+
+<% if (alreadyOwned) { %>
+  <div class="success-box">
+    <strong>You already own this.</strong>
+    <p>Check your <a href="/dashboard">dashboard</a> to view the delivery content.</p>
+  </div>
+<% } else if (currentUser && currentUser.id === listing.seller_id) { %>
+  <p class="tabs-note">This is your own listing.</p>
+<% } else if (currentUser) { %>
+  <form action="/listings/<%= listing.id %>/checkout" method="POST">
+    <button type="submit">Buy now — $<%= (listing.price_cents/100).toFixed(2) %></button>
+  </form>
+  <p class="tabs-note">Secure card checkout via Stripe. Delivered instantly after payment.</p>
+<% } else { %>
+  <p><a href="/login" class="btn">Log in to buy</a></p>
+<% } %>
+
+<%- include('partials/footer') %>
